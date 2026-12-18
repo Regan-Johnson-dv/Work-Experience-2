@@ -41,6 +41,7 @@ export default function CustomersPage() {
   }
 
   useEffect(() => {
+    console.log('Customers effect ran')
     load()
   }, [api])
 
@@ -117,7 +118,21 @@ export default function CustomersPage() {
         )}
       </div>
 
-      {editing && <PlanEditorDialog customer={editing} api={api} onClose={() => setEditing(null)} />}
+      {editing && (
+        <PlanEditorDialog
+          customer={editing}
+          api={api}
+          onSaved={(updated) => {
+            setRows((currentRows) =>
+              currentRows.map((row) =>
+                row.id === updated.id ? updated : row,
+              ),
+            )
+            setEditing(null)
+          }}
+          onClose={() => setEditing(null)}
+        />
+      )}
     </div>
   )
 }
